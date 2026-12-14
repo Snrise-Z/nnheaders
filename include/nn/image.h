@@ -22,8 +22,9 @@ enum PixelFormat { RGBA32, RGB24 };
 enum ProcessStage { UNREGISTERED = 0, REGISTERED = 1, ANALYZED = 2 };
 
 struct Dimension {
-    f32 width;
-    f32 height;
+    // Integer pixel counts; the original code passes these straight to int APIs.
+    s32 width;
+    s32 height;
 };
 
 class JpegDecoder {
