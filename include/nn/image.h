@@ -32,6 +32,7 @@ public:
     virtual ~JpegDecoder();
 
     void SetImageData(void const* source, u64 size);
+    void SetResolutionDenominator(s32 denominator);
     nn::image::JpegStatus Analyze();
     nn::image::Dimension GetAnalyzedDimension() const;
     s64 GetAnalyzedWorkBufferSize() const;
