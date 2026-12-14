@@ -2,9 +2,10 @@
 
 #include <nn/types.h>
 
+#include "nn/g3d/MaterialObj.h"
+
 namespace nn::g3d {
 
-class MaterialObj;
 class ResModel;
 class ShapeObj;
 class SkeletonObj;
@@ -15,6 +16,8 @@ public:
     SkeletonObj* GetSkeleton() const { return m_Skeleton; }
 
     s32 GetNumShapes() const { return m_NumShapes; }
+
+    MaterialObj* GetMaterialObj(int index) const { return &m_Materials[index]; }
 
     s32 get_8c() const { return _8c; }
 

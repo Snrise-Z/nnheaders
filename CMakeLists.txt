@@ -156,7 +156,7 @@ endif()
 
 add_library(NintendoSDK OBJECT
   ${NN_SOURCES}
-
+  include/nn/g3d/MaterialObj.h
   include/nn/types.h
   include/nn/fs.h
   include/nn/os.h
@@ -245,14 +245,12 @@ add_library(NintendoSDK OBJECT
   include/nn/audio.h
   include/nn/friends.h
   include/nn/mem.h
-
   include/nvn/nvn_Cpp.h
   include/nvn/nvn_CppFuncPtrBase.h
   include/nvn/nvn_CppMethods.h
   include/nvn/nvn_FuncPtrBase.h
   include/nvn/nvn_FuncPtrInline.h
   include/nvn/nvn.h
-  
   include/vapours/results.hpp
   include/vapours/results/sf_results.hpp
   include/vapours/results/capsrv_results.hpp
@@ -288,7 +286,6 @@ add_library(NintendoSDK OBJECT
   include/vapours/results/psc_results.hpp
   include/vapours/results/nfp_results.hpp
   include/nv.h
-
   src/NintendoSDK/nvn/nvn_CppFuncPtrImpl.h
   src/NintendoSDK/nvn/nvn_FuncPtrImpl.h
   src/NintendoSDK/nvn/nvn_Impl.cpp
