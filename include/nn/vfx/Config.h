@@ -1,15 +1,8 @@
 /**
  * @file Config.h
- * @brief VFX configuration.
+ * @brief Forwards to the nnware VFX header, which holds the single definition.
  */
 
 #pragma once
 
-namespace nn {
-namespace vfx {
-class Config {
-public:
-    virtual ~Config();
-};
-}  // namespace vfx
-}  // namespace nn
+#include <nn/vfx/vfx_Config.h>

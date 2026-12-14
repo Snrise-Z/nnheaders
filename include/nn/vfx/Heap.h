@@ -1,17 +1,8 @@
 /**
  * @file Heap.h
- * @brief VFX heap implementation.
+ * @brief Forwards to the nnware VFX header, which holds the single definition.
  */
 
 #pragma once
 
-#include <nn/types.h>
-
-namespace nn {
-namespace vfx {
-class Heap {
-public:
-    virtual ~Heap();
-};
-}  // namespace vfx
-}  // namespace nn
+#include <nn/vfx/vfx_Heap.h>
