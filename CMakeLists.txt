@@ -225,6 +225,7 @@ add_library(NintendoSDK OBJECT
   include/nn/atk/SoundArchivePlayer.h
   include/nn/atk/SoundPlayer.h
   include/nn/atk/SoundDataManager.h
+  include/nn/atk/SoundSystem.h
   include/nn/nfp.h
   include/nn/nfp/nfp.h
   include/nn/nfp/nfp_types.h
