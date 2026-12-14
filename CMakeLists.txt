@@ -186,6 +186,8 @@ add_library(NintendoSDK OBJECT
   include/nn/util/util_ResDic.h
   include/nn/util/util_StringUtil.h
   include/nn/util/util_StringView.h
+  include/nn/ui2d/ArcExtractor.h
+  include/nn/ui2d/ArcFileInfo.h
   include/nn/ui2d/detail/TexCoordArray.h
   include/nn/ui2d/Layout.h
   include/nn/ui2d/Material.h

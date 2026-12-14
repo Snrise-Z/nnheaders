@@ -13,6 +13,8 @@
 
 namespace nn {
 namespace atk {
+class SoundArchive;
+
 class SoundArchivePlayer {
 public:
     SoundArchivePlayer();
@@ -23,6 +25,8 @@ public:
     void Finalize();
     void StopAllSound(s32, bool);
     void DisposeInstances();
+
+    const SoundArchive* GetSoundArchive() const;
 
     nn::atk::detail::SoundArchiveManager mArchiveManager;          // _8
     nn::atk::detail::SequenceSoundRuntime mSeqSoundRuntime;        // _50
