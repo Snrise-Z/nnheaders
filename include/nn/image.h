@@ -39,14 +39,19 @@ public:
     s64 GetAnalyzedWorkBufferSize() const;
     JpegStatus Decode(void* out, u64, s32 alignment, void*, u64);
 
-    nn::image::ProcessStage mProcessStage;  // _8
-    void* mData;                            // _C
-    s64 mSize;                              // _14
-    s32 _18;
-    nn::image::PixelFormat mFormat;  // _1C
-    Dimension mImgDimensions;        // _20
-    s64 _28;
-    // rest is related to EXIF processing
+    nn::image::ProcessStage mProcessStage;  // 0x08
+    void* mData;                            // 0x10
+    s64 mSize;                              // 0x18
+    s32 mResolutionDenominator;             // 0x20
+    nn::image::PixelFormat mFormat;         // 0x24
+    Dimension mImgDimensions;               // 0x28
+    s64 mWorkBufferSize;                    // 0x30
+    // EXIF information extracted from the image while analyzing it.
+    void* mExifData;       // 0x38
+    u64 mExifSize;         // 0x40
+    s32 mExifOrientation;  // 0x48
 };
+
+static_assert(sizeof(JpegDecoder) == 0x50, "JpegDecoder size");
 }  // namespace image
 }  // namespace nn
