@@ -127,6 +127,9 @@ void ClearLightEvent(LightEventType*);
 
 TimeSpan ConvertToTimeSpan(Tick ticks);
 
+// SYSTEM EVENTS
+void DestroySystemEvent(nn::os::SystemEventType*);
+
 // SEMAPHORES
 void InitializeSemaphore(SemaphoreType* semaphore, s32 initial_count, s32 max_count);
 void FinalizeSemaphore(SemaphoreType* semaphore);
