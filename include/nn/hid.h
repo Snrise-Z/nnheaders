@@ -530,6 +530,8 @@ void InitializeKeyboard();
 void GetMouseState(MouseState*);
 void GetKeyboardState(KeyboardState*);
 
+void SendVibrationValue(const VibrationDeviceHandle&, const VibrationValue&);
+
 namespace system {
 
 typedef u8 UniquePadSerialNumber[0x10];
