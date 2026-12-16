@@ -37,8 +37,15 @@ private:
         m_Prev = node;
     }
 
-    void LinkNext(IntrusiveListNode*);
-    void LinkNext(IntrusiveListNode*, IntrusiveListNode*);
+    void LinkNext(IntrusiveListNode* node) { LinkNext(node, node); }
+
+    void LinkNext(IntrusiveListNode* first, IntrusiveListNode* last) {
+        IntrusiveListNode* node = first->m_Next;
+        last->m_Next = m_Next;
+        node->m_Prev = this;
+        m_Next->m_Prev = last;
+        m_Next = node;
+    }
 
     void Unlink() { Unlink(m_Next); }
 
@@ -130,7 +137,7 @@ public:
 
     void push_back(reference node) { m_Root.LinkPrev(&node); }
 
-    void push_front(reference);
+    void push_front(reference node) { m_Root.LinkNext(&node); }
     void pop_back();
 
     void pop_front() { m_Root.GetNext()->Unlink(); }
@@ -278,7 +285,7 @@ public:
 
     void push_back(reference value) { m_Implementation.push_back(ToNode(value)); }
 
-    void push_front(reference);
+    void push_front(reference value) { m_Implementation.push_front(ToNode(value)); }
     void pop_back();
     void pop_front();
     reference front();
