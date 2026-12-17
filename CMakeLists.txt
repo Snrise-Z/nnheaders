@@ -253,6 +253,7 @@ add_library(NintendoSDK OBJECT
   include/nn/account.h
   include/nn/audio.h
   include/nn/friends.h
+  include/nn/math.h
   include/nn/mem.h
   include/nvn/nvn_Cpp.h
   include/nvn/nvn_CppFuncPtrBase.h
