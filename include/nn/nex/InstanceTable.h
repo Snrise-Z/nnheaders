@@ -12,6 +12,15 @@
 
 namespace nn {
 namespace nex {
+template <typename T>
+class ThreadVariable;
+
+/// Whether the instance registry keeps a separate entry per thread context.
+extern bool s_UseThreadInstances;  // 0x71025ff5a0
+
+/// The slot of the registry entry that belongs to the calling thread.
+extern ThreadVariable<u32>* s_ThreadInstances;  // 0x71025ff598
+
 /// Table of the instances that the online core registered, per thread context and instance type.
 ///
 /// The table itself is the instantiation context of the default thread; the contexts of the other

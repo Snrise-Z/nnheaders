@@ -172,6 +172,7 @@ add_library(NintendoSDK OBJECT
   include/nn/aoc.h
   include/nn/ro.h
   include/nn/oe.h
+  include/nn/nex/CriticalSection.h
   include/nn/nex/DataStoreClientTemplate.h
   include/nn/nex/InstanceControl.h
   include/nn/nex/InstanceHolder.h
