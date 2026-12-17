@@ -162,7 +162,9 @@ add_library(NintendoSDK OBJECT
   include/nn/nex/DataStoreFetchMyInfosParam.h
   include/nn/nex/NgsFacade.h
   include/nn/nex/qBuffer.h
+  include/nn/nex/qResult.h
   include/nn/nex/RendezVous.h
+  include/nn/nex/Scheduler.h
   include/nn/types.h
   include/nn/fs.h
   include/nn/os.h
