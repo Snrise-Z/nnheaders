@@ -179,6 +179,7 @@ add_library(NintendoSDK OBJECT
   include/nn/nex/InstanceTable.h
   include/nn/nex/InstantiationContext.h
   include/nn/nex/_DDL_DataStorePersistenceInitParam.h
+  include/nn/nex/qVector.h
   include/nn/util.h
   include/nn/image.h
   include/nn/os/os_Event.h
