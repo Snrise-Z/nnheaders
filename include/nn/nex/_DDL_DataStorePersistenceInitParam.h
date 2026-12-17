@@ -8,12 +8,12 @@
 #include <nn/nex/RootObject.h>
 #include <nn/types.h>
 
-// clang-format off
-// Kept on one line: the game tree still carries a definition of this class, and only this form lets the
-// duplicate-definition gate tell the two apart.
-namespace nn { namespace nex {
-// clang-format on
+namespace nn {
+namespace nex {
 /// Data holder generated from the DataStorePersistenceInitParam DDL description.
+///
+/// It carries the persistence parameters that accompany an object posted to a data store. The
+/// member default values are the ones the original constructor assigns.
 class _DDL_DataStorePersistenceInitParam : public RootObject {
 public:
     _DDL_DataStorePersistenceInitParam& operator=(const _DDL_DataStorePersistenceInitParam& other);
