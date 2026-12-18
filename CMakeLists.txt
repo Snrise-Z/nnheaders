@@ -158,13 +158,16 @@ add_library(NintendoSDK OBJECT
   ${NN_SOURCES}
   include/nn/g3d/MaterialObj.h
   include/nn/nex/_DDL_DataStoreFetchMyInfosParam.h
+  include/nn/nex/_DDL_DataStorePreparePostParam.h
   include/nn/nex/BackEndServices.h
   include/nn/nex/DataStoreFetchMyInfosParam.h
+  include/nn/nex/DataStorePreparePostParam.h
   include/nn/nex/NgsFacade.h
   include/nn/nex/qBuffer.h
   include/nn/nex/qResult.h
   include/nn/nex/RendezVous.h
   include/nn/nex/Scheduler.h
+  include/nn/nex/String.h
   include/nn/types.h
   include/nn/fs.h
   include/nn/os.h
