@@ -22,6 +22,11 @@ public:
     T& operator[](size_t index) { return mBegin[index]; }
     const T& operator[](size_t index) const { return mBegin[index]; }
 
+    /// Replaces the content with a copy of the range [first, last), growing the allocation when
+    /// the range no longer fits into it. This is the helper that the assignment operations of the
+    /// data holders generated from a DDL description call.
+    void assign(const T* first, const T* last);
+
 private:
     T* mBegin;     // 0x00
     T* mEnd;       // 0x08

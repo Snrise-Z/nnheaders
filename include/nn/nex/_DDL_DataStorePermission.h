@@ -1,0 +1,26 @@
+/**
+ * @file _DDL_DataStorePermission.h
+ * @brief Data holder generated from the DataStorePermission DDL description.
+ */
+
+#pragma once
+
+#include <nn/nex/RootObject.h>
+#include <nn/nex/qVector.h>
+#include <nn/types.h>
+
+namespace nn {
+namespace nex {
+/// Data holder generated from the DataStorePermission DDL description.
+///
+/// It carries the identifiers of the principals that are granted access to an object. The DDL
+/// description starts with two single byte options that the constructor fills with 0 and 3; what
+/// they select is not known yet, so the two fields still carry their offset instead of a name.
+class _DDL_DataStorePermission : public RootObject {
+public:
+    u8 _08 = 0;                // 0x08
+    u8 _09 = 3;                // 0x09
+    qVector<u64> mRecipients;  // 0x10
+};
+}  // namespace nex
+}  // namespace nn

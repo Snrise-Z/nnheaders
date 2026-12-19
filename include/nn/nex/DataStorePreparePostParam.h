@@ -19,6 +19,9 @@ namespace nn { namespace nex {
 /// own destructor and the reset operation that puts all fields back to their default values.
 class DataStorePreparePostParam : public _DDL_DataStorePreparePostParam {
 public:
+    /// Creates the parameters with every field at its default value.
+    DataStorePreparePostParam() { Reset(); }
+
     ~DataStorePreparePostParam() override;
 
     /// Resets the parameters to their default values.

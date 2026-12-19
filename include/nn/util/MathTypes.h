@@ -4,8 +4,10 @@
 
 namespace nn::util::neon {
 
+// Stored as four rows of four floats: the renderer processes the rows as full vectors, so the last
+// float of every row is padding rather than a separate row.
 struct MatrixRowMajor4x3fType {
-    f32 m[4][3];
+    f32 m[4][4];
 };
 
 struct MatrixColumnMajor4x3fType {
