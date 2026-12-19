@@ -16,6 +16,9 @@ namespace nex {
 template <typename T>
 class qVector {
 public:
+    /// Creates an empty vector with no allocation.
+    qVector() : mBegin(nullptr), mEnd(nullptr), mCapacity(nullptr) {}
+
     /// Returns the number of elements in the vector.
     size_t size() const { return mEnd - mBegin; }
 

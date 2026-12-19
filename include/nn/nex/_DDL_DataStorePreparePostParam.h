@@ -18,29 +18,29 @@
 // duplicate-definition gate tell the two apart.
 namespace nn { namespace nex {
 // clang-format on
+class _DDL_DataStoreRatingInfoWithSlot;
+
 /// Data holder generated from the DataStorePreparePostParam DDL description.
 ///
 /// It carries the fields that accompany an object posted to a data store: its type and identifier,
 /// the content type, the meta binary, the two permissions, the data size, option and flag, the
 /// tags, the rating infos and the persistence parameters.
-///
-/// The rating info list is not modelled yet, so that region carries its offset instead.
 class _DDL_DataStorePreparePostParam : public RootObject {
 public:
     ~_DDL_DataStorePreparePostParam() override;
 
-    bool mIsDataIdSet;                              // 0x08
-    u32 mDataType;                                  // 0x0c
-    String mDataId;                                 // 0x10
-    u16 mContentType;                               // 0x38
-    qBuffer mMetaBinary;                            // 0x40
-    _DDL_DataStorePermission mPermission;           // 0x78
-    _DDL_DataStorePermission mPermissionRecipient;  // 0xa0
-    u32 mDataSize;                                  // 0xc8
-    u16 mOption;                                    // 0xcc
-    u32 mFlag;                                      // 0xd0
-    qVector<String> mTags;                          // 0xd8
-    u8 _f0[0x18];  // 0xf0 qVector<_DDL_DataStoreRatingInfoWithSlot>
+    bool mIsDataIdSet;                                         // 0x08
+    u32 mDataType;                                             // 0x0c
+    String mDataId;                                            // 0x10
+    u16 mContentType;                                          // 0x38
+    qBuffer mMetaBinary;                                       // 0x40
+    _DDL_DataStorePermission mPermission;                      // 0x78
+    _DDL_DataStorePermission mRecipientPermission;             // 0xa0
+    u32 mDataSize;                                             // 0xc8
+    u16 mOption;                                               // 0xcc
+    u32 mFlag;                                                 // 0xd0
+    qVector<String> mTags;                                     // 0xd8
+    qVector<_DDL_DataStoreRatingInfoWithSlot> mRatings;        // 0xf0
     _DDL_DataStorePersistenceInitParam mPersistenceInitParam;  // 0x108
     qVector<String> mNotificationTags;                         // 0x118
 };

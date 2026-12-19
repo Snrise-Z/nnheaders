@@ -19,8 +19,10 @@ namespace nn { namespace nex {
 /// buffer `mBuffer`, whose size is `mBufferSize`.
 class String : public RootObject {
 public:
-    String();
-    ~String() override;
+    /// Creates an empty string: the content starts in the inline buffer and no heap buffer is
+    /// allocated yet.
+    String() : mBuffer(mInlineBuffer), mBufferSize(sizeof(mInlineBuffer)) { mInlineBuffer[0] = 0; }
+    ~String() override { DeleteContent(); }
 
     /// Replaces the content with a copy of the content of `other`.
     String& operator=(const String& other);

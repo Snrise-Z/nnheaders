@@ -31,9 +31,15 @@ public:
 private:
     // The condition that the worker thread waits on and the two locks that guard the job queue and
     // the job chains are not modelled yet; only the lock that protects the dispatching of jobs is.
-    u8 _08[0x70];                         // 0x08
-    CriticalSection mJobCriticalSection;  // 0x78
-    u8 _c0[0x1d0 - 0xc0];                 // 0xc0
+    u8 _08[0x70];  // 0x08
+
+public:
+    /// The lock that protects the dispatching of jobs. It is public because the decompiled callers
+    /// acquire and release it directly.
+    CriticalSection mCS;  // 0x78
+
+private:
+    u8 _c0[0x1d0 - 0xc0];  // 0xc0
 };
 
 static_assert(sizeof(Scheduler) == 0x1d0, "Scheduler size");
