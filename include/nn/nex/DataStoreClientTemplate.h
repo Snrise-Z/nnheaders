@@ -8,11 +8,8 @@
 #include <nn/nex/DataStoreClient.h>
 #include <nn/types.h>
 
-// clang-format off
-// Kept on one line: the game tree still carries a definition of this class, and only this form lets the
-// duplicate-definition gate tell the two apart.
-namespace nn { namespace nex {
-// clang-format on
+namespace nn {
+namespace nex {
 class DataStoreLogicServerClient;
 class ProtocolCallContext;
 class DataStorePreparePostParam;
@@ -36,8 +33,10 @@ protected:
     // DataStoreClientTemplate<DataStoreLogicServerClient>.
     u8 _18[0xa8];  // 0x18
 
+public:
     // The meaning of the counts and the four sizes is inferred from the values the original
-    // constructor assigns; they configure the transfer buffers of the post object job.
+    // constructor assigns; they configure the transfer buffers of the post object job, and the
+    // application sets them on the client before it posts objects.
     u32 mNumBuffers;           // 0xc0
     bool mDoubleBuffered;      // 0xc4
     u32 mMaxNumObjects;        // 0xc8

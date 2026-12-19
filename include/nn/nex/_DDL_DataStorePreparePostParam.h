@@ -29,7 +29,7 @@ class _DDL_DataStorePreparePostParam : public RootObject {
 public:
     ~_DDL_DataStorePreparePostParam() override;
 
-    bool mIsDataIdSet;                                         // 0x08
+    bool mIsDataIdSet = false;                                 // 0x08
     u32 mDataType;                                             // 0x0c
     String mDataId;                                            // 0x10
     u16 mContentType;                                          // 0x38

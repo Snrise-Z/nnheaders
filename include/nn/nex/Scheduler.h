@@ -10,11 +10,8 @@
 #include <nn/nex/RootObject.h>
 #include <nn/types.h>
 
-// clang-format off
-// Kept on one line: the game tree still carries a definition of this class, and only this form lets the
-// duplicate-definition gate tell the two apart.
-namespace nn { namespace nex {
-// clang-format on
+namespace nn {
+namespace nex {
 
 /// Dispatches the jobs that are queued on a NEX worker thread.
 class Scheduler : public RootObject {
@@ -23,6 +20,9 @@ public:
 
     /// Returns the scheduler that the online core registered, or nullptr when it has none.
     static Scheduler* getInstance() { return InstanceTable::s_Instance.GetInstance<Scheduler>(3); }
+
+    /// Returns the lock that protects the dispatching of jobs.
+    CriticalSection& getCriticalSection() { return mCS; }
 
     /// Dispatches the jobs that are ready, waiting for the dispatched jobs for up to `timeout`
     /// milli-seconds unless it is -1. `flags` is a bit mask that selects how the call waits.
@@ -33,12 +33,9 @@ private:
     // the job chains are not modelled yet; only the lock that protects the dispatching of jobs is.
     u8 _08[0x70];  // 0x08
 
-public:
-    /// The lock that protects the dispatching of jobs. It is public because the decompiled callers
-    /// acquire and release it directly.
+    /// The lock that protects the dispatching of jobs.
     CriticalSection mCS;  // 0x78
 
-private:
     u8 _c0[0x1d0 - 0xc0];  // 0xc0
 };
 
