@@ -5,11 +5,4 @@
 
 #pragma once
 
-namespace nn {
-namespace g3d {
-class ResSkeletalAnim {
-public:
-    void Reset();
-};
-}  // namespace g3d
-}  // namespace nn
+#include <nn/g3d/g3d_ResSkeletalAnim.h>
