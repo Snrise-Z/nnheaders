@@ -112,4 +112,12 @@ public:
     void Gl4SetUserCommandDynamic(Gl4UserCommandCallbackType, const void*, size_t);
 };
 
+template <class TTarget>
+inline void TCommandBuffer<TTarget>::SetTextureAndSampler(int slot, ShaderStage stage,
+                                                          const DescriptorSlot& textureDescriptor,
+                                                          const DescriptorSlot& samplerDescriptor) {
+    detail::CommandBufferImpl<TTarget>::SetTextureAndSampler(slot, stage, textureDescriptor,
+                                                             samplerDescriptor);
+}
+
 }  // namespace nn::gfx
