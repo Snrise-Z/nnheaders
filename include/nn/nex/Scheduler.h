@@ -7,6 +7,7 @@
 
 #include <nn/nex/CriticalSection.h>
 #include <nn/nex/InstanceTable.h>
+#include <nn/nex/NonReentrantableForcedCriticalSection.h>
 #include <nn/nex/RootObject.h>
 #include <nn/types.h>
 
@@ -29,9 +30,13 @@ public:
     bool Dispatch(u32 timeout, u32 flags);
 
 private:
-    // The condition that the worker thread waits on and the two locks that guard the job queue and
-    // the job chains are not modelled yet; only the lock that protects the dispatching of jobs is.
-    u8 _08[0x70];  // 0x08
+    // The condition that the worker thread waits on and the remaining locks that guard the job
+    // chains are not modelled yet; only the forced lock of the job queue and the lock that protects
+    // the dispatching of jobs are.
+    u8 _08[0x28];  // 0x08
+
+    /// The forced lock that guards the job queue.
+    NonReentrantableForcedCriticalSection mQueueCS;  // 0x30
 
     /// The lock that protects the dispatching of jobs.
     CriticalSection mCS;  // 0x78
