@@ -6,6 +6,7 @@
 #pragma once
 
 #include <nn/nex/DataStoreClient.h>
+#include <nn/nex/Scheduler.h>
 #include <nn/types.h>
 
 namespace nn {
@@ -27,13 +28,43 @@ public:
     virtual bool PostObject(ProtocolCallContext* pContext, const DataStorePreparePostParam& param,
                             unsigned long* pDataId, const void* pBuffer, bool isPrefer);
 
+    /// Sets the number of transfer buffers that the post object job uses.
+    void SetNumBuffers(u32 numBuffers) {
+        const CriticalSection::ScopedLock lock(Scheduler::getInstance()->getCriticalSection());
+        mNumBuffers = numBuffers;
+    }
+
+    /// Sets the size of the download buffer that the post object job uses.
+    void SetDownloadBufferSize(u64 size) {
+        const CriticalSection::ScopedLock lock(Scheduler::getInstance()->getCriticalSection());
+        mDownloadBufferSize = size;
+    }
+
+    /// Sets the size of the upload buffer that the post object job uses.
+    void SetUploadBufferSize(u64 size) {
+        const CriticalSection::ScopedLock lock(Scheduler::getInstance()->getCriticalSection());
+        mUploadBufferSize = size;
+    }
+
+    /// Sets the size of the send buffer that the post object job uses.
+    void SetSendBufferSize(u64 size) {
+        const CriticalSection::ScopedLock lock(Scheduler::getInstance()->getCriticalSection());
+        mSendBufferSize = size;
+    }
+
+    /// Sets the size of the receive buffer that the post object job uses.
+    void SetReceiveBufferSize(u64 size) {
+        const CriticalSection::ScopedLock lock(Scheduler::getInstance()->getCriticalSection());
+        mReceiveBufferSize = size;
+    }
+
 protected:
     // The protocol specific members (the notification handler and the server URLs) are not
     // modelled yet. The size is the one of the original
     // DataStoreClientTemplate<DataStoreLogicServerClient>.
     u8 _18[0xa8];  // 0x18
 
-public:
+private:
     // The meaning of the counts and the four sizes is inferred from the values the original
     // constructor assigns; they configure the transfer buffers of the post object job, and the
     // application sets them on the client before it posts objects.

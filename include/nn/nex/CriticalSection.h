@@ -32,6 +32,16 @@ public:
     /// Releases the section.
     virtual void Leave();
 
+    /// Acquires the section on construction and releases it on destruction.
+    class ScopedLock {
+    public:
+        explicit ScopedLock(CriticalSection& section) : mSection(section) { mSection.Enter(); }
+        ~ScopedLock() { mSection.Leave(); }
+
+    private:
+        CriticalSection& mSection;
+    };
+
 private:
     // The section holds a nn::nex::MutexPrimitive (0x08, a vtable pointer followed by the
     // nn::os::MutexType at 0x10) and a nn::nex::LockChecker (0x30). Neither of them is modelled
