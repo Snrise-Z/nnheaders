@@ -16,6 +16,9 @@ public:
     ArcExtractor(const void* archiveData);
     ~ArcExtractor();
 
+    /// Data the archive was created with.
+    const void* GetArchiveData() const { return mArchiveData; }
+
     /// Number of files the archive contains.
     s32 GetFileCount() const;
 
